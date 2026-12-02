@@ -30,6 +30,7 @@ interface CategoryListProps {
   onSelectMarketplace?: () => void;
   onSelectRegistrationApproval?: () => void;
   onSelectEvents?: () => void;
+  onSelectModuleVisibility?: () => void;
 }
 
 export const CategoryList: React.FC<CategoryListProps> = ({
@@ -62,6 +63,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
   onSelectMarketplace,
   onSelectRegistrationApproval,
   onSelectEvents,
+  onSelectModuleVisibility,
 }) => {
   const categories = [
     {
@@ -122,6 +124,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
       items: [
         { name: 'Người dùng' },
         { name: 'Nhóm người dùng' },
+        { name: 'Ẩn / Hiện Phân hệ', onClick: onSelectModuleVisibility },
       ],
     },
     {

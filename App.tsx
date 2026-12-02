@@ -93,11 +93,22 @@ import { InsuranceTaxParams } from './hrmv0.4-main/components/InsuranceTaxParams
 import { PayrollPeriodList, PayrollPeriod, INITIAL_PAYROLL_PERIODS } from './hrmv0.4-main/components/PayrollPeriodList';
 import { PayrollTableList, PayrollTableRecord, INITIAL_PAYROLL_TABLES } from './hrmv0.4-main/components/PayrollTableList';
 import { OrderProvider } from './context/OrderContext';
+import {
+  ModuleVisibilityModal,
+  MenuVisibilityMap,
+  DEFAULT_MENU_VISIBILITY,
+} from './components/ModuleVisibilityModal';
 
 const App: React.FC = () => {
   const [productType, setProductType] = useState<ProductType>(ProductType.SPARE_PART);
   const [currentView, setCurrentView] = useState<'categories' | 'category_customers' | 'category_suppliers' | 'category_insurance' | 'category_material_groups' | 'category_warehouses' | 'category_units' | 'category_lots' | 'spare_parts' | 'vehicles' | 'category_drivers' | 'category_vehicle_types' | 'category_bank_accounts' | 'document_cabinet' | 'document_storage_categories' | 'tax_categories' | 'omnichannel' | 'online_ordering' | 'commercial_sales' | 'purchase_orders' | 'supplier_homepage' | 'marketplace' | 'repair_service' | 'events' | 'potential_customers' | 'proactive_reminders' | 'customer_segments' | 'service_quality' | 'feedback' | 'customer_bookings' | 'customers' | 'discount_management' | 'registration_approval' | 'employee_list' | 'labor_list' | 'department_list' | 'position_list' | 'salary_grade_list' | 'contract_type_list' | 'salary_rule_group' | 'salary_structure' | 'insurance_tax_params' | 'payroll_period' | 'payroll_table'>('categories');
   const [selectedSupplierId, setSelectedSupplierId] = useState<number | null>(null);
+  const [isModuleVisibilityModalOpen, setIsModuleVisibilityModalOpen] = useState(false);
+  const [menuVisibility, setMenuVisibility] = useFirestoreRecord<MenuVisibilityMap>(
+    'crm_state_maps',
+    'menu_visibility',
+    DEFAULT_MENU_VISIBILITY
+  );
   const [potentialCustomers, setPotentialCustomers] = useFirestoreCollection<
     PotentialCustomerItem
   >('potential_customers', MOCK_POTENTIAL_CUSTOMERS, 'id');
@@ -902,7 +913,11 @@ const App: React.FC = () => {
 
   return (
     <OrderProvider>
-      <Layout currentView={currentView} onNavigate={(view) => setCurrentView(view as any)}>
+      <Layout
+        currentView={currentView}
+        onNavigate={(view) => setCurrentView(view as any)}
+        menuVisibility={menuVisibility}
+      >
         {currentView === 'categories' ? (
           <CategoryList 
             onSelectCategoryCustomers={() => setCurrentView('category_customers')}
@@ -934,6 +949,7 @@ const App: React.FC = () => {
             onSelectMarketplace={() => setCurrentView('marketplace')}
             onSelectRegistrationApproval={() => setCurrentView('registration_approval')}
             onSelectEvents={() => setCurrentView('events')}
+            onSelectModuleVisibility={() => setIsModuleVisibilityModalOpen(true)}
           />
         ) : currentView === 'category_customers' ? (
           <CategoryCustomersList />
@@ -1199,6 +1215,15 @@ const App: React.FC = () => {
           </div>
         )}
       </Layout>
+      <ModuleVisibilityModal
+        isOpen={isModuleVisibilityModalOpen}
+        visibility={menuVisibility}
+        onClose={() => setIsModuleVisibilityModalOpen(false)}
+        onConfirm={(nextVisibility) => {
+          setMenuVisibility({ ...nextVisibility, categories: true });
+          setIsModuleVisibilityModalOpen(false);
+        }}
+      />
     </OrderProvider>
   );
 };

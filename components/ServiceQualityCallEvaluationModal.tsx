@@ -567,67 +567,67 @@ export const ServiceQualityCallEvaluationModal: React.FC<
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-[150] w-screen h-screen bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-900"
+      className="fixed inset-0 z-[150] w-screen h-screen bg-[#F5F6F8] flex flex-col overflow-hidden font-sans text-gray-900"
     >
       {/* ================================================================= */}
       {/* KHU VỰC (1): THÔNG TIN CHUNG CỦA RECORD & TRẠNG THÁI CUỘC GỌI     */}
       {/* ================================================================= */}
       <header
         ref={headerRef}
-        className="bg-white border-b border-slate-300 px-[1em] py-[0.45em] shrink-0 overflow-hidden"
+        className="bg-white border-b border-gray-200 px-[1em] py-[0.45em] shrink-0 overflow-hidden"
       >
         {/* Dòng 1: Thông tin khách hàng, xe, RO & nút thao tác */}
         <div className="flex items-center justify-between gap-[0.8em] min-w-0">
           <div className="flex items-center flex-wrap gap-x-[0.55em] gap-y-[0.15em] min-w-0 flex-1 leading-tight">
-            <span className="text-[1.12em] font-bold text-slate-950 whitespace-nowrap">
+            <span className="text-[1.12em] font-bold text-gray-900 whitespace-nowrap">
               {record.fullName || '-'}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-gray-300" aria-hidden="true">
               ·
             </span>
-            <span className="text-[1.12em] font-bold text-[#1A73E8] tabular-nums whitespace-nowrap">
+            <span className="text-[1.12em] font-bold text-gray-900 tabular-nums whitespace-nowrap">
               {record.phone || 'Chưa có SĐT'}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-gray-300" aria-hidden="true">
               ·
             </span>
-            <span className="text-[1.04em] font-bold text-slate-900 tabular-nums whitespace-nowrap">
+            <span className="text-[1.04em] font-bold text-gray-800 tabular-nums whitespace-nowrap">
               {record.licensePlate || '-'}
             </span>
-            <span className="text-[0.95em] text-slate-700 whitespace-nowrap">
+            <span className="text-[0.95em] text-gray-600 whitespace-nowrap">
               {[record.carBrand, record.carModel].filter(Boolean).join(' - ') ||
                 '-'}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-gray-300" aria-hidden="true">
               ·
             </span>
-            <span className="text-[0.98em] font-bold text-slate-900 tabular-nums whitespace-nowrap">
+            <span className="text-[0.98em] font-bold text-gray-800 tabular-nums whitespace-nowrap">
               RO: {record.originalRoCode || record.code || '-'}
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-gray-300" aria-hidden="true">
               ·
             </span>
-            <span className="text-[0.95em] text-slate-700 whitespace-nowrap">
+            <span className="text-[0.95em] text-gray-600 whitespace-nowrap">
               CVDV:{' '}
-              <strong className="font-semibold text-slate-950">
+              <strong className="font-semibold text-gray-900">
                 {record.serviceAdvisor || '-'}
               </strong>
             </span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-gray-300" aria-hidden="true">
               ·
             </span>
-            <span className="text-[0.95em] text-slate-700 tabular-nums whitespace-nowrap">
+            <span className="text-[0.95em] text-gray-600 tabular-nums whitespace-nowrap">
               Giao xe:{' '}
-              <strong className="font-semibold text-slate-950">
+              <strong className="font-semibold text-gray-900">
                 {record.actualDeliveryDate || record.endDate || '-'}
               </strong>
             </span>
-            <span className="text-slate-300 hidden xl:inline" aria-hidden="true">
+            <span className="text-gray-300 hidden xl:inline" aria-hidden="true">
               ·
             </span>
-            <span className="text-[0.95em] text-slate-700 tabular-nums whitespace-nowrap hidden xl:inline">
+            <span className="text-[0.95em] text-gray-600 tabular-nums whitespace-nowrap hidden xl:inline">
               Doanh thu:{' '}
-              <strong className="font-semibold text-slate-950">
+              <strong className="font-semibold text-gray-900">
                 {record.originalRoRevenue || '-'}
               </strong>
             </span>
@@ -635,15 +635,15 @@ export const ServiceQualityCallEvaluationModal: React.FC<
 
           <div className="flex items-center gap-[0.5em] shrink-0">
             {savedNotice && (
-              <span className="text-[0.88em] font-semibold text-emerald-700 whitespace-nowrap flex items-center gap-[0.25em]">
-                <Check className="w-[1em] h-[1em]" />
+              <span className="text-[0.88em] font-semibold text-gray-600 whitespace-nowrap flex items-center gap-[0.25em]">
+                <Check className="w-[1em] h-[1em] text-[#1A73E8]" />
                 {savedNotice}
               </span>
             )}
             <button
               type="button"
               onClick={handleExplicitSave}
-              className="inline-flex items-center gap-[0.35em] px-[0.9em] py-[0.4em] bg-[#1A73E8] hover:bg-blue-700 text-white text-[0.92em] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-[0.35em] px-[0.9em] py-[0.4em] bg-[#1A73E8] hover:bg-[#1557B0] text-white text-[0.92em] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Save className="w-[1em] h-[1em]" />
               <span>Lưu đánh giá</span>
@@ -651,7 +651,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             <button
               type="button"
               onClick={handleCloseModal}
-              className="inline-flex items-center gap-[0.3em] px-[0.8em] py-[0.4em] bg-slate-100 hover:bg-slate-200 text-slate-800 text-[0.92em] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-[0.3em] px-[0.8em] py-[0.4em] bg-gray-100 hover:bg-gray-200 text-gray-700 text-[0.92em] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Đóng"
             >
               <X className="w-[1.05em] h-[1.05em]" />
@@ -661,13 +661,13 @@ export const ServiceQualityCallEvaluationModal: React.FC<
         </div>
 
         {/* Dòng 2: Trạng thái cuộc gọi, Kết quả cuộc gọi, Trạng thái */}
-        <div className="mt-[0.4em] pt-[0.4em] border-t border-slate-100 flex items-center justify-between gap-[0.8em] min-w-0">
+        <div className="mt-[0.4em] pt-[0.4em] border-t border-gray-100 flex items-center justify-between gap-[0.8em] min-w-0">
           <div className="flex items-center flex-wrap gap-x-[1.1em] gap-y-[0.3em] min-w-0">
             {/* Trạng thái cuộc gọi */}
             <div className="flex items-center gap-[0.45em] shrink-0">
               <label
                 htmlFor="sq-eval-call-status"
-                className="text-[0.95em] font-bold text-slate-800 whitespace-nowrap"
+                className="text-[0.95em] font-bold text-gray-700 whitespace-nowrap"
               >
                 Trạng thái cuộc gọi:
               </label>
@@ -680,11 +680,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                     e.target.value as PotentialCustomerItem['callStatus']
                   )
                 }
-                className={`h-[2.1em] px-[0.65em] text-[0.95em] font-bold rounded-md border outline-none cursor-pointer transition-colors ${
-                  record.callStatus === 'Đã gọi'
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300 focus:border-emerald-500'
-                    : 'bg-slate-50 text-slate-900 border-slate-300 focus:border-[#1A73E8]'
-                }`}
+                className="h-[2.1em] px-[0.65em] text-[0.95em] font-semibold rounded-md border bg-white text-gray-900 border-gray-300 focus:border-[#1A73E8] outline-none cursor-pointer transition-colors"
               >
                 <option value="Chưa gọi">Chưa gọi</option>
                 <option value="Đã gọi">Đã gọi</option>
@@ -695,7 +691,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             <div className="flex items-center gap-[0.45em] shrink-0">
               <label
                 htmlFor="sq-eval-call-result"
-                className="text-[0.95em] font-bold text-slate-800 whitespace-nowrap"
+                className="text-[0.95em] font-bold text-gray-700 whitespace-nowrap"
               >
                 Kết quả cuộc gọi:
               </label>
@@ -708,13 +704,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                     e.target.value as ServiceQualityCallResult
                   )
                 }
-                className={`h-[2.1em] px-[0.65em] text-[0.95em] font-bold rounded-md border outline-none cursor-pointer transition-colors ${
-                  normalizedCallResult === 'Từ chối'
-                    ? 'bg-red-50 text-red-700 border-red-300 focus:border-red-500'
-                    : normalizedCallResult === 'Không nghe máy'
-                    ? 'bg-amber-50 text-amber-800 border-amber-300 focus:border-amber-500'
-                    : 'bg-blue-50 text-blue-800 border-blue-300 focus:border-[#1A73E8]'
-                }`}
+                className="h-[2.1em] px-[0.65em] text-[0.95em] font-semibold rounded-md border bg-white text-gray-900 border-gray-300 focus:border-[#1A73E8] outline-none cursor-pointer transition-colors"
               >
                 {CALL_RESULTS_LIST.map((res) => (
                   <option key={res} value={res}>
@@ -728,7 +718,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             <div className="flex items-center gap-[0.45em] shrink-0">
               <label
                 htmlFor="sq-eval-status"
-                className="text-[0.95em] font-bold text-slate-800 whitespace-nowrap"
+                className="text-[0.95em] font-bold text-gray-700 whitespace-nowrap"
               >
                 Trạng thái:
               </label>
@@ -741,15 +731,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                     e.target.value as ServiceQualityStatus
                   )
                 }
-                className={`h-[2.1em] px-[0.65em] text-[0.95em] font-bold rounded-md border outline-none cursor-pointer transition-colors ${
-                  normalizedStatus === 'Hoàn thành'
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300 focus:border-emerald-500'
-                    : normalizedStatus === 'Đang thực hiện'
-                    ? 'bg-blue-50 text-blue-800 border-blue-300 focus:border-[#1A73E8]'
-                    : normalizedStatus === 'Dừng'
-                    ? 'bg-red-50 text-red-700 border-red-300 focus:border-red-500'
-                    : 'bg-slate-50 text-slate-900 border-slate-300 focus:border-[#1A73E8]'
-                }`}
+                className="h-[2.1em] px-[0.65em] text-[0.95em] font-semibold rounded-md border bg-white text-gray-900 border-gray-300 focus:border-[#1A73E8] outline-none cursor-pointer transition-colors"
               >
                 {STATUS_LIST.map((st) => (
                   <option key={st} value={st}>
@@ -763,10 +745,10 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             <button
               type="button"
               onClick={() => setShowCskhSuggestion((prev) => !prev)}
-              className={`h-[2.2em] px-[0.95em] inline-flex items-center gap-[0.45em] text-[0.95em] font-extrabold rounded-md border-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm ${
+              className={`h-[2.2em] px-[0.95em] inline-flex items-center gap-[0.45em] text-[0.95em] font-bold rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 showCskhSuggestion
-                  ? 'bg-[#0F294A] hover:bg-slate-800 text-white border-[#0F294A]'
-                  : 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'
+                  ? 'bg-gray-800 hover:bg-gray-900 text-white border-gray-800'
+                  : 'bg-white hover:bg-gray-50 text-gray-900 border-gray-800'
               }`}
             >
               {showCskhSuggestion ? (
@@ -783,9 +765,9 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             </button>
           </div>
 
-          <div className="text-[0.92em] text-slate-700 whitespace-nowrap shrink-0 hidden lg:block">
+          <div className="text-[0.92em] text-gray-600 whitespace-nowrap shrink-0 hidden lg:block">
             Xưởng:{' '}
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-gray-900">
               {record.garageName || '-'}
             </span>
           </div>
@@ -801,30 +783,30 @@ export const ServiceQualityCallEvaluationModal: React.FC<
         {/* =============================================================== */}
         <section
           ref={zone2Ref}
-          className="flex-1 min-w-0 h-full overflow-hidden bg-slate-100 flex flex-col justify-center"
+          className="flex-1 min-w-0 h-full overflow-hidden bg-[#F5F6F8] flex flex-col justify-center"
         >
           <div
             ref={zone2ContentRef}
             className="w-full p-[0.55em] flex flex-col gap-[0.45em]"
           >
             {/* Câu mở đầu dành cho CSKH */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg px-[0.85em] py-[0.45em]">
-              <p className="text-[1.03em] leading-[1.35] text-slate-950">
-                <span className="font-bold text-[#0F4C81] mr-[0.4em]">
+            <div className="bg-white border border-gray-200 rounded-lg px-[0.85em] py-[0.45em]">
+              <p className="text-[1.03em] leading-[1.35] text-gray-700">
+                <span className="font-bold text-gray-900 mr-[0.4em]">
                   CSKH · Mở đầu:
                 </span>
                 &ldquo;Dạ em chào anh/chị{' '}
-                <strong className="text-[#0F4C81]">{customerDisplayName}</strong>,
-                em là <strong className="text-[#0F4C81]">{cskhAgentName}</strong>{' '}
+                <strong className="text-gray-950">{customerDisplayName}</strong>,
+                em là <strong className="text-gray-950">{cskhAgentName}</strong>{' '}
                 bên Chăm sóc khách hàng Garage{' '}
-                <strong className="text-[#0F4C81]">{garageDisplayName}</strong> ạ.
+                <strong className="text-gray-950">{garageDisplayName}</strong> ạ.
                 Em gọi hỏi thăm chiếc{' '}
-                <strong className="text-[#0F4C81] tabular-nums">
+                <strong className="text-gray-950 tabular-nums">
                   {last5Plate}
                 </strong>{' '}
                 mình mới{' '}
-                <strong className="text-[#0F4C81]">{serviceLabel}</strong> hôm{' '}
-                <strong className="text-[#0F4C81]">{deliveryDayLabel}</strong> xem
+                <strong className="text-gray-950">{serviceLabel}</strong> hôm{' '}
+                <strong className="text-gray-950">{deliveryDayLabel}</strong> xem
                 mấy hôm nay chạy có ổn không. Em xin anh/chị khoảng 1 phút được
                 không ạ?&rdquo;
               </p>
@@ -837,14 +819,14 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 return (
                   <div
                     key={q.id}
-                    className="w-full bg-white border border-slate-300 rounded-lg overflow-hidden flex items-stretch"
+                    className="w-full bg-white border border-gray-200 rounded-lg overflow-hidden flex items-stretch"
                   >
                     {/* 1. Câu hỏi thứ mấy + Hạng mục (Cột tiêu đề bên trái của hàng ngang) */}
-                    <div className="w-[15%] min-w-[10.5em] max-w-[14.5em] shrink-0 px-[0.65em] py-[0.35em] bg-slate-100 border-r border-slate-200 flex flex-col justify-center gap-[0.22em]">
-                      <span className="self-start inline-flex items-center justify-center px-[0.55em] py-[0.08em] rounded bg-[#0F294A] text-white text-[0.88em] font-extrabold tracking-wide tabular-nums shrink-0">
+                    <div className="w-[15%] min-w-[10.5em] max-w-[14.5em] shrink-0 px-[0.65em] py-[0.35em] bg-gray-50 border-r border-gray-200 flex flex-col justify-center gap-[0.22em]">
+                      <span className="self-start inline-flex items-center justify-center px-[0.55em] py-[0.08em] rounded bg-gray-200 text-gray-800 text-[0.88em] font-bold tracking-wide tabular-nums shrink-0">
                         Câu {q.order}
                       </span>
-                      <h3 className="text-[0.98em] font-bold text-slate-950 leading-[1.2]">
+                      <h3 className="text-[0.98em] font-bold text-gray-900 leading-[1.2]">
                         {q.category}
                       </h3>
                     </div>
@@ -859,27 +841,27 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                             : 'grid-cols-1'
                         }`}
                       >
-                        {/* 2. Câu hỏi (Nổi bật, tách bạch rõ ràng) */}
-                        <div className="px-[0.6em] py-[0.28em] rounded-md bg-[#FEF3C7] border-2 border-[#D97706] shadow-2xs flex items-center">
+                        {/* 2. Câu hỏi */}
+                        <div className="px-[0.6em] py-[0.28em] rounded-md bg-gray-50 border border-gray-200 flex items-center">
                           <p
                             className={
                               showCskhSuggestion
-                                ? 'text-[0.94em] font-bold text-[#451A03] leading-[1.26]'
-                                : 'text-[1.02em] font-bold text-[#451A03] leading-[1.3]'
+                                ? 'text-[0.94em] font-semibold text-gray-900 leading-[1.26]'
+                                : 'text-[1.02em] font-semibold text-gray-900 leading-[1.3]'
                             }
                           >
-                            <span className="inline-block px-[0.42em] py-[0.05em] mr-[0.38em] rounded bg-[#B45309] text-white text-[0.84em] font-extrabold tracking-wide align-baseline">
+                            <span className="inline-block px-[0.42em] py-[0.05em] mr-[0.38em] rounded bg-gray-700 text-white text-[0.84em] font-semibold tracking-wide align-baseline">
                               {q.questionLabel}
                             </span>
                             {q.question}
                           </p>
                         </div>
 
-                        {/* 3. CSKH hỏi (Hiển thị mặc định, nổi bật và tách bạch rõ ràng) */}
+                        {/* 3. CSKH hỏi */}
                         {showCskhSuggestion && q.cskhQuestion && (
-                          <div className="px-[0.6em] py-[0.28em] rounded-md bg-[#DBEAFE] border-2 border-[#2563EB] shadow-2xs flex items-center">
-                            <p className="text-[0.98em] font-bold text-[#0C2D57] leading-[1.26]">
-                              <span className="inline-block px-[0.42em] py-[0.05em] mr-[0.38em] rounded bg-[#1D4ED8] text-white text-[0.85em] font-extrabold tracking-wide align-baseline">
+                          <div className="px-[0.6em] py-[0.28em] rounded-md bg-[#F4F7FB] border border-[#D6E2F0] flex items-center">
+                            <p className="text-[0.98em] font-medium text-gray-800 leading-[1.26]">
+                              <span className="inline-block px-[0.42em] py-[0.05em] mr-[0.38em] rounded bg-[#1A73E8] text-white text-[0.85em] font-semibold tracking-wide align-baseline">
                                 CSKH hỏi
                               </span>
                               &ldquo;{q.cskhQuestion}&rdquo;
@@ -889,10 +871,10 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                       </div>
 
                       {/* 4. Tick nhanh & 5. Ghi chú (Cùng nằm trên 1 hàng ngang) */}
-                      <div className="px-[0.65em] py-[0.26em] bg-white border-t border-slate-200/80 flex items-center justify-between gap-[0.65em]">
+                      <div className="px-[0.65em] py-[0.26em] bg-white border-t border-gray-100 flex items-center justify-between gap-[0.65em]">
                         {/* 4. Tick nhanh */}
                         <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-[0.75em] gap-y-[0.18em]">
-                          <span className="text-[0.88em] font-extrabold text-emerald-800 shrink-0">
+                          <span className="text-[0.88em] font-semibold text-gray-500 shrink-0">
                             {q.tickLabel}:
                           </span>
                           {q.options.map((option) => {
@@ -903,14 +885,14 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                 className={`inline-flex items-center gap-[0.32em] cursor-pointer select-none text-[0.95em] leading-[1.22] transition-colors ${
                                   checked
                                     ? 'text-[#1A73E8] font-bold'
-                                    : 'text-slate-900 hover:text-slate-950 font-semibold'
+                                    : 'text-gray-700 hover:text-gray-950 font-medium'
                                 }`}
                               >
                                 <input
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => handleToggleOption(q, option)}
-                                  className="w-[1.04em] h-[1.04em] rounded border-slate-400 text-[#1A73E8] focus:ring-[#1A73E8] cursor-pointer shrink-0"
+                                  className="w-[1.04em] h-[1.04em] rounded border-gray-300 text-[#1A73E8] focus:ring-[#1A73E8] cursor-pointer shrink-0"
                                 />
                                 <span>{option}</span>
                               </label>
@@ -919,8 +901,8 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         </div>
 
                         {/* 5. Ghi chú */}
-                        <div className="w-[26%] min-w-[12.5em] max-w-[20em] shrink-0 pl-[0.6em] border-l border-slate-200 flex items-center gap-[0.4em]">
-                          <span className="text-[0.86em] font-bold text-slate-600 shrink-0">
+                        <div className="w-[26%] min-w-[12.5em] max-w-[20em] shrink-0 pl-[0.6em] border-l border-gray-200 flex items-center gap-[0.4em]">
+                          <span className="text-[0.86em] font-semibold text-gray-500 shrink-0">
                             Ghi chú:
                           </span>
                           <input
@@ -929,7 +911,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                             onChange={(e) => handleNoteChange(q.id, e.target.value)}
                             onBlur={handleNoteBlur}
                             placeholder="Ghi nhận thêm chi tiết..."
-                            className="flex-1 min-w-0 h-[1.85em] px-[0.5em] text-[0.9em] text-slate-950 bg-slate-50 focus:bg-white border border-slate-300 rounded focus:border-[#1A73E8] outline-none"
+                            className="flex-1 min-w-0 h-[1.85em] px-[0.5em] text-[0.9em] text-gray-900 bg-white border border-gray-300 rounded focus:border-[#1A73E8] outline-none"
                           />
                         </div>
                       </div>
@@ -945,19 +927,19 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                   note: '',
                 };
                 return (
-                  <div className="w-full bg-amber-50/70 border border-amber-300/80 rounded-lg px-[0.85em] py-[0.45em] flex flex-col gap-[0.32em]">
+                  <div className="w-full bg-white border border-gray-300 rounded-lg px-[0.85em] py-[0.45em] flex flex-col gap-[0.32em]">
                     <div className="text-[1.02em] leading-[1.3]">
-                      <span className="font-bold text-slate-950">
+                      <span className="font-bold text-gray-900">
                         {feelingQuestion.order}. {feelingQuestion.category}:
                       </span>{' '}
-                      <span className="text-slate-800 font-semibold">
+                      <span className="text-gray-700 font-medium">
                         {feelingQuestion.question}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-[0.8em] flex-wrap">
                       <div className="flex items-center flex-wrap gap-x-[0.95em] gap-y-[0.22em]">
-                        <span className="text-[0.92em] font-bold text-slate-800 shrink-0">
+                        <span className="text-[0.92em] font-semibold text-gray-500 shrink-0">
                           {feelingQuestion.tickLabel}:
                         </span>
                         {feelingQuestion.options.map((option) => {
@@ -968,7 +950,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                               className={`inline-flex items-center gap-[0.35em] cursor-pointer select-none text-[0.98em] leading-[1.25] transition-colors ${
                                 checked
                                   ? 'text-[#1A73E8] font-bold'
-                                  : 'text-slate-900 hover:text-slate-950 font-semibold'
+                                  : 'text-gray-700 hover:text-gray-950 font-medium'
                               }`}
                             >
                               <input
@@ -977,7 +959,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                 onChange={() =>
                                   handleToggleOption(feelingQuestion, option)
                                 }
-                                className="w-[1.08em] h-[1.08em] rounded border-slate-400 text-[#1A73E8] focus:ring-[#1A73E8] cursor-pointer shrink-0"
+                                className="w-[1.08em] h-[1.08em] rounded border-gray-300 text-[#1A73E8] focus:ring-[#1A73E8] cursor-pointer shrink-0"
                               />
                               <span>{option}</span>
                             </label>
@@ -986,7 +968,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                       </div>
 
                       <div className="flex items-center gap-[0.45em] min-w-[16em] flex-1 max-w-[26em]">
-                        <span className="text-[0.9em] font-semibold text-slate-700 shrink-0">
+                        <span className="text-[0.9em] font-semibold text-gray-500 shrink-0">
                           Ghi chú:
                         </span>
                         <input
@@ -997,7 +979,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                           }
                           onBlur={handleNoteBlur}
                           placeholder="Ghi chú cảm nhận..."
-                          className="flex-1 h-[2em] px-[0.55em] text-[0.92em] text-slate-950 bg-white border border-amber-300 rounded focus:border-[#1A73E8] outline-none"
+                          className="flex-1 h-[2em] px-[0.55em] text-[0.92em] text-gray-900 bg-white border border-gray-300 rounded focus:border-[#1A73E8] outline-none"
                         />
                       </div>
                     </div>
@@ -1011,9 +993,9 @@ export const ServiceQualityCallEvaluationModal: React.FC<
         {/* =============================================================== */}
         {/* KHU VỰC (3): TAB LỊCH SỬ, GHI CHÚ NỘI BỘ, LỜI NHẮC & CÔNG VIỆC  */}
         {/* =============================================================== */}
-        <aside className="w-[24%] min-w-[280px] max-w-[420px] h-full bg-white border-l border-slate-300 flex flex-col overflow-hidden">
+        <aside className="w-[24%] min-w-[280px] max-w-[420px] h-full bg-white border-l border-gray-200 flex flex-col overflow-hidden">
           {/* Thanh Tab */}
-          <div className="px-[0.65em] pt-[0.55em] border-b border-slate-200 bg-slate-50/70 shrink-0">
+          <div className="px-[0.65em] pt-[0.55em] border-b border-gray-200 bg-white shrink-0">
             <div
               ref={zone3TabsRef}
               className="flex items-center justify-between gap-[0.45em]"
@@ -1024,7 +1006,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 className={`pb-[0.55em] text-[0.88em] font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'activity_history'
                     ? 'border-[#1A73E8] text-[#1A73E8]'
-                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                    : 'border-transparent text-gray-500 hover:text-gray-800'
                 }`}
               >
                 Lịch sử
@@ -1035,7 +1017,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 className={`pb-[0.55em] text-[0.88em] font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'history'
                     ? 'border-[#1A73E8] text-[#1A73E8]'
-                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                    : 'border-transparent text-gray-500 hover:text-gray-800'
                 }`}
               >
                 Ghi chú nội bộ
@@ -1046,11 +1028,11 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 className={`pb-[0.55em] text-[0.88em] font-bold border-b-2 transition-colors flex items-center gap-[0.3em] whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'tasks'
                     ? 'border-[#1A73E8] text-[#1A73E8]'
-                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                    : 'border-transparent text-gray-500 hover:text-gray-800'
                 }`}
               >
                 <span>Lời nhắc &amp; Công việc</span>
-                <span className="text-[0.82em] font-bold text-amber-800 bg-amber-100 px-[0.4em] py-[0.05em] rounded tabular-nums">
+                <span className="text-[0.82em] font-bold text-gray-700 bg-gray-100 px-[0.4em] py-[0.05em] rounded tabular-nums">
                   {incompleteTasksCount}
                 </span>
               </button>
@@ -1066,7 +1048,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
             {activeTab === 'activity_history' && (
               <div className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
                 {activities.length === 0 ? (
-                  <div className="text-[0.95em] text-slate-500 py-[2em] text-center">
+                  <div className="text-[0.95em] text-gray-400 py-[2em] text-center">
                     Chưa có dữ liệu lịch sử hoạt động
                   </div>
                 ) : (
@@ -1074,20 +1056,20 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                     {visibleActivities.map((item) => (
                       <div
                         key={item.id}
-                        className="bg-slate-50/80 p-[0.65em] rounded-lg border border-slate-200"
+                        className="bg-gray-50 p-[0.65em] rounded-lg border border-gray-200"
                       >
                         <div className="flex items-center justify-between gap-[0.4em] mb-[0.2em]">
-                          <span className="text-[0.92em] font-bold text-slate-900 truncate">
+                          <span className="text-[0.92em] font-bold text-gray-900 truncate">
                             {item.action}
                           </span>
-                          <span className="text-[0.8em] text-slate-500 tabular-nums shrink-0">
+                          <span className="text-[0.8em] text-gray-500 tabular-nums shrink-0">
                             {item.timestamp}
                           </span>
                         </div>
-                        <p className="text-[0.88em] text-slate-700 leading-[1.3] line-clamp-2 whitespace-pre-wrap">
+                        <p className="text-[0.88em] text-gray-700 leading-[1.3] line-clamp-2 whitespace-pre-wrap">
                           {item.content}
                         </p>
-                        <div className="mt-[0.25em] text-[0.8em] text-blue-700 font-semibold truncate">
+                        <div className="mt-[0.25em] text-[0.8em] text-gray-500 font-medium truncate">
                           {item.author}
                         </div>
                       </div>
@@ -1096,7 +1078,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 )}
 
                 {totalActivityPages > 1 && (
-                  <div className="pt-[0.5em] mt-[0.5em] border-t border-slate-100 flex items-center justify-between text-[0.86em] text-slate-600 shrink-0">
+                  <div className="pt-[0.5em] mt-[0.5em] border-t border-gray-100 flex items-center justify-between text-[0.86em] text-gray-600 shrink-0">
                     <span className="tabular-nums">
                       Trang {safeActivityPage}/{totalActivityPages} ({activities.length})
                     </span>
@@ -1105,7 +1087,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         type="button"
                         disabled={safeActivityPage <= 1}
                         onClick={() => setActivityPage((p) => Math.max(1, p - 1))}
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang trước"
                       >
                         <ChevronLeft className="w-[1em] h-[1em]" />
@@ -1118,7 +1100,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                             Math.min(totalActivityPages, p + 1)
                           )
                         }
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang sau"
                       >
                         <ChevronRight className="w-[1em] h-[1em]" />
@@ -1139,7 +1121,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                       onChange={(e) => setNoteContent(e.target.value)}
                       placeholder="Thêm ghi chú nội bộ..."
                       rows={2}
-                      className="w-full px-[0.65em] py-[0.45em] bg-white border border-slate-300 rounded-lg text-[0.94em] text-slate-900 focus:outline-none focus:border-[#1A73E8] resize-none"
+                      className="w-full px-[0.65em] py-[0.45em] bg-white border border-gray-300 rounded-lg text-[0.94em] text-gray-900 focus:outline-none focus:border-[#1A73E8] resize-none"
                     />
                     <div className="flex justify-end mt-[0.35em]">
                       <button
@@ -1149,19 +1131,19 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                           setNotePage(1);
                         }}
                         disabled={!noteContent.trim()}
-                        className="px-[0.85em] py-[0.35em] bg-[#1A73E8] hover:bg-blue-700 disabled:bg-blue-300 text-white text-[0.88em] font-semibold rounded-md transition-colors cursor-pointer"
+                        className="px-[0.85em] py-[0.35em] bg-[#1A73E8] hover:bg-[#1557B0] disabled:bg-gray-300 text-white text-[0.88em] font-semibold rounded-md transition-colors cursor-pointer"
                       >
                         Lưu ghi chú
                       </button>
                     </div>
                   </div>
 
-                  <div className="text-[0.88em] font-bold text-slate-700 mb-[0.45em] shrink-0">
+                  <div className="text-[0.88em] font-bold text-gray-700 mb-[0.45em] shrink-0">
                     Danh sách ghi chú ({notes.length})
                   </div>
 
                   {notes.length === 0 ? (
-                    <div className="text-[0.95em] text-slate-500 py-[1em] text-center">
+                    <div className="text-[0.95em] text-gray-400 py-[1em] text-center">
                       Chưa có ghi chú nội bộ
                     </div>
                   ) : (
@@ -1169,17 +1151,17 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                       {visibleNotes.map((item) => (
                         <div
                           key={item.id}
-                          className="bg-slate-50/80 p-[0.65em] rounded-lg border border-slate-200"
+                          className="bg-gray-50 p-[0.65em] rounded-lg border border-gray-200"
                         >
                           <div className="flex items-center justify-between gap-[0.4em] mb-[0.2em]">
-                            <span className="text-[0.84em] font-bold text-blue-700 truncate">
+                            <span className="text-[0.84em] font-semibold text-gray-700 truncate">
                               {item.author}
                             </span>
-                            <span className="text-[0.8em] text-slate-500 tabular-nums shrink-0">
+                            <span className="text-[0.8em] text-gray-500 tabular-nums shrink-0">
                               {item.timestamp}
                             </span>
                           </div>
-                          <p className="text-[0.92em] text-slate-800 leading-[1.3] line-clamp-2 whitespace-pre-wrap">
+                          <p className="text-[0.92em] text-gray-800 leading-[1.3] line-clamp-2 whitespace-pre-wrap">
                             {item.content}
                           </p>
                         </div>
@@ -1189,7 +1171,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 </div>
 
                 {totalNotePages > 1 && (
-                  <div className="pt-[0.5em] mt-[0.5em] border-t border-slate-100 flex items-center justify-between text-[0.86em] text-slate-600 shrink-0">
+                  <div className="pt-[0.5em] mt-[0.5em] border-t border-gray-100 flex items-center justify-between text-[0.86em] text-gray-600 shrink-0">
                     <span className="tabular-nums">
                       Trang {safeNotePage}/{totalNotePages} ({notes.length})
                     </span>
@@ -1198,7 +1180,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         type="button"
                         disabled={safeNotePage <= 1}
                         onClick={() => setNotePage((p) => Math.max(1, p - 1))}
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang trước"
                       >
                         <ChevronLeft className="w-[1em] h-[1em]" />
@@ -1209,7 +1191,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         onClick={() =>
                           setNotePage((p) => Math.min(totalNotePages, p + 1))
                         }
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang sau"
                       >
                         <ChevronRight className="w-[1em] h-[1em]" />
@@ -1230,7 +1212,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                       value={taskContent}
                       onChange={(e) => setTaskContent(e.target.value)}
                       placeholder="Thêm lời nhắc mới..."
-                      className="flex-1 min-w-0 h-[2.2em] px-[0.65em] bg-white border border-slate-300 rounded-md text-[0.94em] text-slate-900 focus:outline-none focus:border-[#1A73E8]"
+                      className="flex-1 min-w-0 h-[2.2em] px-[0.65em] bg-white border border-gray-300 rounded-md text-[0.94em] text-gray-900 focus:outline-none focus:border-[#1A73E8]"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' && taskContent.trim()) {
                           onAddTask();
@@ -1245,14 +1227,14 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         setTaskPage(1);
                       }}
                       disabled={!taskContent.trim()}
-                      className="px-[0.85em] h-[2.2em] bg-[#1A73E8] hover:bg-blue-700 disabled:bg-blue-300 text-white text-[0.9em] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-[0.85em] h-[2.2em] bg-[#1A73E8] hover:bg-[#1557B0] disabled:bg-gray-300 text-white text-[0.9em] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Thêm
                     </button>
                   </div>
 
                   {tasks.length === 0 ? (
-                    <div className="text-[0.95em] text-slate-500 py-[1.5em] text-center">
+                    <div className="text-[0.95em] text-gray-400 py-[1.5em] text-center">
                       Chưa có lời nhắc &amp; công việc
                     </div>
                   ) : (
@@ -1262,15 +1244,15 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                           key={task.id}
                           className={`flex items-start gap-[0.55em] p-[0.65em] rounded-lg border ${
                             task.completed
-                              ? 'bg-slate-50 border-slate-200'
-                              : 'bg-white border-slate-200'
+                              ? 'bg-gray-50 border-gray-200'
+                              : 'bg-white border-gray-200'
                           }`}
                         >
                           <input
                             type="checkbox"
                             checked={task.completed}
                             onChange={() => onToggleTask(task.id)}
-                            className="mt-[0.15em] w-[1.1em] h-[1.1em] text-[#1A73E8] border-slate-300 rounded focus:ring-[#1A73E8] cursor-pointer shrink-0"
+                            className="mt-[0.15em] w-[1.1em] h-[1.1em] text-[#1A73E8] border-gray-300 rounded focus:ring-[#1A73E8] cursor-pointer shrink-0"
                           />
                           <div className="flex-1 min-w-0">
                             {editingTaskId === task.id ? (
@@ -1281,7 +1263,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                   onChange={(e) =>
                                     setEditTaskContent(e.target.value)
                                   }
-                                  className="w-full px-[0.55em] py-[0.3em] text-[0.92em] bg-white border border-slate-300 rounded focus:outline-none focus:border-[#1A73E8]"
+                                  className="w-full px-[0.55em] py-[0.3em] text-[0.92em] bg-white border border-gray-300 rounded focus:outline-none focus:border-[#1A73E8]"
                                   autoFocus
                                   onKeyDown={(e) => {
                                     if (e.key === 'Enter') onSaveEditTask();
@@ -1293,14 +1275,14 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                     type="button"
                                     onClick={onSaveEditTask}
                                     disabled={!editTaskContent.trim()}
-                                    className="text-[0.85em] px-[0.65em] py-[0.25em] bg-[#1A73E8] text-white rounded hover:bg-blue-700 disabled:bg-blue-300 cursor-pointer"
+                                    className="text-[0.85em] px-[0.65em] py-[0.25em] bg-[#1A73E8] text-white rounded hover:bg-[#1557B0] disabled:bg-gray-300 cursor-pointer"
                                   >
                                     Lưu
                                   </button>
                                   <button
                                     type="button"
                                     onClick={onCancelEditTask}
-                                    className="text-[0.85em] px-[0.65em] py-[0.25em] bg-slate-100 text-slate-700 rounded hover:bg-slate-200 cursor-pointer"
+                                    className="text-[0.85em] px-[0.65em] py-[0.25em] bg-gray-100 text-gray-700 rounded hover:bg-gray-200 cursor-pointer"
                                   >
                                     Hủy
                                   </button>
@@ -1312,8 +1294,8 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                   <p
                                     className={`text-[0.94em] leading-[1.3] line-clamp-2 ${
                                       task.completed
-                                        ? 'text-slate-400 line-through'
-                                        : 'text-slate-900 font-semibold'
+                                        ? 'text-gray-400 line-through'
+                                        : 'text-gray-900 font-semibold'
                                     }`}
                                   >
                                     {task.content}
@@ -1322,7 +1304,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                     <button
                                       type="button"
                                       onClick={() => onStartEditTask(task)}
-                                      className="text-slate-400 hover:text-[#1A73E8] transition-colors shrink-0 cursor-pointer"
+                                      className="text-gray-400 hover:text-[#1A73E8] transition-colors shrink-0 cursor-pointer"
                                       title="Chỉnh sửa lời nhắc"
                                     >
                                       <Pencil className="w-[1em] h-[1em]" />
@@ -1330,10 +1312,10 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                                   )}
                                 </div>
                                 <div className="flex items-center justify-between gap-[0.4em] mt-[0.25em] text-[0.8em]">
-                                  <span className="text-blue-700 font-semibold truncate">
+                                  <span className="text-gray-500 font-medium truncate">
                                     {task.author}
                                   </span>
-                                  <span className="text-slate-400 tabular-nums shrink-0">
+                                  <span className="text-gray-400 tabular-nums shrink-0">
                                     {task.timestamp}
                                   </span>
                                 </div>
@@ -1347,7 +1329,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                 </div>
 
                 {totalTaskPages > 1 && (
-                  <div className="pt-[0.5em] mt-[0.5em] border-t border-slate-100 flex items-center justify-between text-[0.86em] text-slate-600 shrink-0">
+                  <div className="pt-[0.5em] mt-[0.5em] border-t border-gray-100 flex items-center justify-between text-[0.86em] text-gray-600 shrink-0">
                     <span className="tabular-nums">
                       Trang {safeTaskPage}/{totalTaskPages} ({tasks.length})
                     </span>
@@ -1356,7 +1338,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         type="button"
                         disabled={safeTaskPage <= 1}
                         onClick={() => setTaskPage((p) => Math.max(1, p - 1))}
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang trước"
                       >
                         <ChevronLeft className="w-[1em] h-[1em]" />
@@ -1367,7 +1349,7 @@ export const ServiceQualityCallEvaluationModal: React.FC<
                         onClick={() =>
                           setTaskPage((p) => Math.min(totalTaskPages, p + 1))
                         }
-                        className="p-[0.25em] rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                        className="p-[0.25em] rounded border border-gray-200 hover:bg-gray-100 disabled:opacity-40 cursor-pointer"
                         aria-label="Trang sau"
                       >
                         <ChevronRight className="w-[1em] h-[1em]" />
